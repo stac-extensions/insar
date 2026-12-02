@@ -1,7 +1,7 @@
 # InSAR Extension Specification
 
 - **Title:** InSAR
-- **Identifier:** <https://stac-extensions.github.io/insar/v1.0.0/schema.json>
+- **Identifier:** <https://stac-extensions.github.io/insar/v1.1.0/schema.json>
 - **Field Name Prefix:** insar
 - **Scope:** Item, Collection
 - **Extension [Maturity Classification](https://github.com/radiantearth/stac-spec/tree/master/extensions/README.md#extension-maturity):** Proposal
