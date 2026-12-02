@@ -19,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Allow Features without an `assets` member to validate against the InSAR extension schema ([stac-spec#1397](https://github.com/radiantearth/stac-spec/issues/1397)).
+
 ## [v1.0.0] - 2024-03-11
 
 [Unreleased]: <https://github.com/stac-extensions/insar/compare/v1.0.0...HEAD>
