@@ -1,0 +1,43 @@
+{
+  "type": "Collection",
+  "stac_version": "1.0.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/insar/v1.0.0/schema.json"
+  ],
+  "id": "example-insar",
+  "description": "Example collection of InSAR products with reference acquisition and DEM summaries.",
+  "license": "CC-BY-4.0",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -30.05,
+          37,
+          -26.79,
+          39.02
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2022-03-15T07:57:41Z",
+          "2022-03-27T07:58:06Z"
+        ]
+      ]
+    }
+  },
+  "summaries": {
+    "insar:reference_datetime": {
+      "minimum": "2022-03-15T07:57:41Z",
+      "maximum": "2022-03-27T07:58:06Z"
+    },
+    "insar:processing_dem": [
+      "COP-DEM_GLO30"
+    ],
+    "insar:geocoding_dem": [
+      "COP-DEM_GLO30"
+    ]
+  },
+  "links": []
+}

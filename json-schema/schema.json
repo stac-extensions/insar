@@ -89,6 +89,9 @@
             "type": {
               "const": "Collection"
             },
+            "summaries": {
+              "$ref": "#/definitions/summaries"
+            },
             "assets": {
               "type": "object",
               "additionalProperties": {
@@ -110,6 +113,82 @@
     }
   ],
   "definitions": {
+    "summaries": {
+      "type": "object",
+      "properties": {
+        "insar:reference_datetime": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/definitions/fields/properties/insar:reference_datetime"
+              }
+            },
+            {
+              "type": "object",
+              "required": ["minimum", "maximum"],
+              "properties": {
+                "minimum": {
+                  "$ref": "#/definitions/fields/properties/insar:reference_datetime"
+                },
+                "maximum": {
+                  "$ref": "#/definitions/fields/properties/insar:reference_datetime"
+                }
+              }
+            },
+            {
+              "$ref": "#/definitions/summary_schema"
+            }
+          ]
+        },
+        "insar:processing_dem": {
+          "$ref": "#/definitions/dem_summary"
+        },
+        "insar:geocoding_dem": {
+          "$ref": "#/definitions/dem_summary"
+        }
+      }
+    },
+    "dem_summary": {
+      "anyOf": [
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/fields/properties/insar:processing_dem"
+          }
+        },
+        {
+          "$ref": "#/definitions/summary_schema"
+        }
+      ]
+    },
+    "summary_schema": {
+      "type": "object",
+      "minProperties": 1,
+      "not": {
+        "anyOf": [
+          {
+            "properties": {
+              "minimum": { "type": "string" }
+            },
+            "required": ["minimum"]
+          },
+          {
+            "properties": {
+              "maximum": { "type": "string" }
+            },
+            "required": ["maximum"]
+          }
+        ]
+      },
+      "allOf": [
+        {
+          "$ref": "http://json-schema.org/draft-07/schema#"
+        }
+      ]
+    },
     "stac_extensions": {
       "type": "object",
       "required": [
