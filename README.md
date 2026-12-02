@@ -35,6 +35,7 @@ The extension is primarly intented to describe **products** of InSAR processing,
 | insar:height_of_ambiguity    | number | This height of ambiguity is the 2 π interferometric phase cycle scaled with the perpendicular baseline between both satellites. The smaller the height of ambiguity is, the lower is the influence of errors caused by the instrument or the different decorrelation effects. |
 | insar:reference_datetime     | string | Date of reference acquisition, in UTC. It is formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).                                                                                                                                 |
 | insar:secondary_datetime     | string | Date of secondary acquisition, in UTC. It is formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).                                                                                                                                 |
+| insar:super_reference_datetime | string | Optional acquisition date and time of the [super reference acquisition](#super-reference-acquisition), in UTC and formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). |
 | insar:processing_dem        | string | String representing the Digital Elevation Model used for processing the input data. A list is proposed in the [DEMs section](#digital-elevation-models-dems)                                                                                                                  |
 | insar:geocoding_dem          | string | String representing the Digital Elevation Model used for geocoding the product. A list is proposed in the [DEMs section](#digital-elevation-models-dems)                                                                                                                      |
 | insar:atmospheric_correction | string | String representing the atmospheric (tropospheric) correction applied to the interferometric phase. A list is proposed in the [Atmospheric corrections section](#atmospheric-corrections)                                                                                     |
@@ -134,6 +135,10 @@ The **super reference acquisition** is the SAR acquisition whose radar geometry 
 common coregistration reference for an InSAR stack. The `reference` and `secondary` links identify
 the inputs to an individual interferogram. The stack reference can coincide with either input or
 come from a different acquisition. A displacement time series can use a separate reference epoch.
+
+Use `insar:super_reference_datetime` when the stack reference acquisition time is known, including
+when a source SAR STAC Item is unavailable. A Collection can summarize the field under `summaries`.
+For a Collection with one shared stack reference time, use an array containing that timestamp.
 
 Use an optional `super_reference` link on a derived Item when its stack reference has a source SAR
 STAC Item. Use the same relation on a Collection when a single stack reference applies to the

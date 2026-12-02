@@ -49,6 +49,11 @@
                     },
                     {
                       "required": [
+                        "insar:super_reference_datetime"
+                      ]
+                    },
+                    {
+                      "required": [
                         "insar:processing_dem"
                       ]
                     },
@@ -122,30 +127,10 @@
       "type": "object",
       "properties": {
         "insar:reference_datetime": {
-          "anyOf": [
-            {
-              "type": "array",
-              "minItems": 1,
-              "items": {
-                "$ref": "#/definitions/fields/properties/insar:reference_datetime"
-              }
-            },
-            {
-              "type": "object",
-              "required": ["minimum", "maximum"],
-              "properties": {
-                "minimum": {
-                  "$ref": "#/definitions/fields/properties/insar:reference_datetime"
-                },
-                "maximum": {
-                  "$ref": "#/definitions/fields/properties/insar:reference_datetime"
-                }
-              }
-            },
-            {
-              "$ref": "#/definitions/summary_schema"
-            }
-          ]
+          "$ref": "#/definitions/datetime_summary"
+        },
+        "insar:super_reference_datetime": {
+          "$ref": "#/definitions/datetime_summary"
         },
         "insar:processing_dem": {
           "$ref": "#/definitions/dem_summary"
@@ -154,6 +139,32 @@
           "$ref": "#/definitions/dem_summary"
         }
       }
+    },
+    "datetime_summary": {
+      "anyOf": [
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/fields/properties/insar:reference_datetime"
+          }
+        },
+        {
+          "type": "object",
+          "required": ["minimum", "maximum"],
+          "properties": {
+            "minimum": {
+              "$ref": "#/definitions/fields/properties/insar:reference_datetime"
+            },
+            "maximum": {
+              "$ref": "#/definitions/fields/properties/insar:reference_datetime"
+            }
+          }
+        },
+        {
+          "$ref": "#/definitions/summary_schema"
+        }
+      ]
     },
     "dem_summary": {
       "anyOf": [
@@ -227,6 +238,9 @@
         "insar:secondary_datetime": {
           "type": "string",
           "format": "date-time"
+        },
+        "insar:super_reference_datetime": {
+          "$ref": "#/definitions/fields/properties/insar:reference_datetime"
         },
         "insar:processing_dem": {
           "type": "string"
