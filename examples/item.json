@@ -79,6 +79,10 @@
     {
       "href": "https://example.com/sentinel1/S1A_IW_SLC__1SDV_20220327T075739_20220327T075806_042504_0511BC_4D8D.json",
       "rel": "secondary"
+    },
+    {
+      "href": "https://example.com/sentinel1/stack-reference-20220303.json",
+      "rel": "super_reference"
     }
   ],
   "assets": {

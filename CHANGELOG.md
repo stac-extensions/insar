@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `insar:atmospheric_correction` field to describe the tropospheric correction applied to the phase ([#6](https://github.com/stac-extensions/insar/issues/6))
+- Optional `super_reference` link relation for the common coregistration reference of an InSAR stack ([#9](https://github.com/stac-extensions/insar/issues/9))
 
 ### Changed
 

@@ -39,5 +39,10 @@
       "COP-DEM_GLO30"
     ]
   },
-  "links": []
+  "links": [
+    {
+      "href": "https://example.com/sentinel1/stack-reference-20220303.json",
+      "rel": "super_reference"
+    }
+  ]
 }
