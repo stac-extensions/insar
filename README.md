@@ -3,7 +3,7 @@
 - **Title:** InSAR
 - **Identifier:** <https://stac-extensions.github.io/insar/v1.0.0/schema.json>
 - **Field Name Prefix:** insar
-- **Scope:** Item
+- **Scope:** Item, Collection
 - **Extension [Maturity Classification](https://github.com/radiantearth/stac-spec/tree/master/extensions/README.md#extension-maturity):** Proposal
 - **Owner**: @fabricebrito, @emmanuelmathot
 
@@ -22,6 +22,7 @@ The extension is primarly intented to describe **products** of InSAR processing,
 - Examples:
   - [Simple Item example](examples/item.json): Shows the basic usage of the extension in a STAC Item
   - [EPOS Item example](examples/item-epos.json): Shows the usage of the extension in a STAC Item with [EPOS data](https://gitlab.com/epos-tcs-satdata/productmetadata/-/blob/master/samples/UNWRAPPED_INTERFEROGRAM_InU_CNRIREA_20200814_20200820_ECJT.metadata)
+  - [Collection example](examples/collection.json): Shows InSAR summaries and a shared stack reference
 - [JSON Schema](json-schema/schema.json)
 - [Changelog](./CHANGELOG.md)
 
@@ -34,6 +35,7 @@ The extension is primarly intented to describe **products** of InSAR processing,
 | insar:height_of_ambiguity    | number | This height of ambiguity is the 2 π interferometric phase cycle scaled with the perpendicular baseline between both satellites. The smaller the height of ambiguity is, the lower is the influence of errors caused by the instrument or the different decorrelation effects. |
 | insar:reference_datetime     | string | Date of reference acquisition, in UTC. It is formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).                                                                                                                                 |
 | insar:secondary_datetime     | string | Date of secondary acquisition, in UTC. It is formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).                                                                                                                                 |
+| insar:super_reference_datetime | string | Optional acquisition date and time of the [super reference acquisition](#super-reference-acquisition), in UTC and formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). |
 | insar:processing_dem        | string | String representing the Digital Elevation Model used for processing the input data. A list is proposed in the [DEMs section](#digital-elevation-models-dems)                                                                                                                  |
 | insar:geocoding_dem          | string | String representing the Digital Elevation Model used for geocoding the product. A list is proposed in the [DEMs section](#digital-elevation-models-dems)                                                                                                                      |
 | insar:atmospheric_correction | string | String representing the atmospheric (tropospheric) correction applied to the interferometric phase. A list is proposed in the [Atmospheric corrections section](#atmospheric-corrections)                                                                                     |
@@ -121,10 +123,31 @@ This list should not be considered definitive, and implementors are welcome to u
 The following types should be used as applicable `rel` types in the
 [Link Object](https://github.com/radiantearth/stac-spec/tree/master/item-spec/item-spec.md#link-object).
 
-| Type      | Description                                               |
-| --------- | --------------------------------------------------------- |
-| reference | This link points to the reference input product STAC Item |
-| secondary | This link points to the secondary input product STAC Item |
+| Type            | Description                                                          |
+| --------------- | -------------------------------------------------------------------- |
+| reference       | This link points to the reference input product STAC Item            |
+| secondary       | This link points to the secondary input product STAC Item            |
+| super_reference | This link points to a source SAR STAC Item for the stack reference    |
+
+### Super reference acquisition
+
+The **super reference acquisition** is the SAR acquisition whose radar geometry is used as the
+common coregistration reference for an InSAR stack. The `reference` and `secondary` links identify
+the inputs to an individual interferogram. The stack reference can coincide with either input or
+come from a different acquisition. A displacement time series can use a separate reference epoch.
+
+Use `insar:super_reference_datetime` when the stack reference acquisition time is known, including
+when a source SAR STAC Item is unavailable. A Collection can summarize the field under `summaries`.
+For a Collection with one shared stack reference time, use an array containing that timestamp.
+
+Use an optional `super_reference` link on a derived Item when its stack reference has a source SAR
+STAC Item. Use the same relation on a Collection when a single stack reference applies to the
+entire Collection. If several source STAC Items represent parts of that acquisition, such as adjacent
+Sentinel-1 SLC slices, use one link per source Item. Omit the relation for workflows without a single
+stack reference or when no source STAC Item is available.
+
+The [Item example](examples/item.json) links to a third acquisition as its stack reference, and the
+[Collection example](examples/collection.json) shows the same stack reference at Collection scope.
 
 ### Links roles
 

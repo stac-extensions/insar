@@ -65,6 +65,7 @@
     "insar:perpendicular_baseline": 12.1935032939007,
     "insar:reference_datetime": "2022-03-15T07:57:41Z",
     "insar:secondary_datetime": "2022-03-27T07:58:06Z",
+    "insar:super_reference_datetime": "2022-03-03T07:57:41Z",
     "insar:atmospheric_correction": "ERA5"
   },
   "links": [
@@ -79,6 +80,10 @@
     {
       "href": "https://example.com/sentinel1/S1A_IW_SLC__1SDV_20220327T075739_20220327T075806_042504_0511BC_4D8D.json",
       "rel": "secondary"
+    },
+    {
+      "href": "https://example.com/sentinel1/stack-reference-20220303.json",
+      "rel": "super_reference"
     }
   ],
   "assets": {

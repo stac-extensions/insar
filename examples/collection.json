@@ -32,6 +32,9 @@
       "minimum": "2022-03-15T07:57:41Z",
       "maximum": "2022-03-27T07:58:06Z"
     },
+    "insar:super_reference_datetime": [
+      "2022-03-03T07:57:41Z"
+    ],
     "insar:processing_dem": [
       "COP-DEM_GLO30"
     ],
@@ -39,5 +42,10 @@
       "COP-DEM_GLO30"
     ]
   },
-  "links": []
+  "links": [
+    {
+      "href": "https://example.com/sentinel1/stack-reference-20220303.json",
+      "rel": "super_reference"
+    }
+  ]
 }
